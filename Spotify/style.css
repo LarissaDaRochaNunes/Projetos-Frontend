@@ -106,11 +106,14 @@ main{
     padding: 24px;
     flex-grow: 1;
     overflow-y: auto;
+    padding-bottom: 100px;
 }
 
 .menu{
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    gap: 15px;
 }
 
 .inicio{
@@ -124,11 +127,14 @@ main{
 
 .search-bar{
     display: flex;
+    flex: 1;
     align-items: center;
     background-color: #242424;
     padding: 8px 16px;
     border-radius: 20px;
-    width: 600px;
+    max-width: 600px;
+    width: auto;
+
 }
 
 .search-bar input{
@@ -233,3 +239,89 @@ main{
     cursor: pointer;
 }
 
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 260px;
+        flex-shrink: 0;
+    }
+
+    .navegacao {
+        display: none;
+    }
+}
+
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 16px;
+        padding-bottom: 16px;
+        gap: 14px;
+    }
+
+    .nav-footer,
+    .nav-lang-button {
+        display: none;
+    }
+
+    .nav-playlist,
+    .nav-podcast {
+        padding: 12px;
+    }
+
+    main {
+        padding: 16px;
+        padding-bottom: 120px; 
+        overflow-y: visible;
+    }
+
+    .menu {
+        gap: 10px;
+    }
+
+    .search-bar {
+        padding: 8px 12px;
+    }
+
+    .content {
+        margin-top: 24px;
+    }
+
+    .artists-grid,
+    .albums-grid {
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        gap: 14px;
+    }
+
+    .banner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px 16px;
+    }
+
+    .banner button {
+        width: 100%;
+        padding: 10px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .artists-grid,
+    .albums-grid {
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 10px;
+    }
+
+    .artist-card,
+    .album-card {
+        padding: 10px;
+    }
+}
